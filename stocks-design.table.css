@@ -1,0 +1,351 @@
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: linear-gradient(145deg, #0c1a1f 0%, #071016 100%);
+        font-family:
+            "Inter",
+            "Segoe UI",
+            "Roboto",
+            system-ui,
+            -apple-system,
+            "Helvetica Neue",
+            sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 2rem 1.5rem;
+    }
+
+    /* main container */
+    .stocks-periodic-wrapper {
+        max-width: 1500px;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(3px);
+        border-radius: 2.5rem;
+        padding: 1.5rem 1.2rem 2rem 1.2rem;
+        box-shadow:
+            0 25px 45px rgba(0, 0, 0, 0.6),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        transition: all 0.2s;
+        border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    h1 {
+        text-align: center;
+        font-weight: 700;
+        font-size: 2.3rem;
+        letter-spacing: -0.5px;
+        margin: 0 0 0.3rem 0;
+        background: linear-gradient(135deg, #f5f9ff, #9bc5e0, #fde16d);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 700;
+        font-size: 2.3rem;
+        letter-spacing: -0.5px;
+        margin: 0 0 0.3rem 0;
+        background: linear-gradient(135deg, #f5f9ff, #9bc5e0, #fde16d);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .subhead {
+        text-align: center;
+        color: #aac8e5;
+        font-weight: 400;
+        font-size: 0.9rem;
+        margin-bottom: 28px;
+        border-bottom: 1px dashed #2f6b47;
+        display: inline-block;
+        width: auto;
+        padding-bottom: 6px;
+        letter-spacing: 0.3px;
+    }
+
+    /* legend / sector colors */
+    .legend {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        background: rgba(0, 0, 0, 0.55);
+        padding: 0.7rem 1.5rem;
+        border-radius: 60px;
+        backdrop-filter: blur(6px);
+    }
+
+    .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #eef4ff;
+        text-transform: uppercase;
+    }
+
+    .legend-color {
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    /* grid layout */
+    .periodic-grid {
+        display: grid;
+        grid-template-columns: repeat(18, minmax(72px, 1fr));
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 12px;
+    }
+
+    /* stock card styling */
+    .stock-card {
+        background: #13212b;
+        border-radius: 14px;
+        padding: 8px 5px 6px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 200, 0.1);
+        backdrop-filter: blur(2px);
+    }
+
+    .stock-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        background: #1d3342;
+        box-shadow: 0 14px 22px -8px black;
+        border-color: rgba(255, 215, 0, 0.6);
+    }
+
+    /* ticker symbol */
+    .ticker {
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        color: white;
+        text-shadow: 0 1px 1px black;
+        margin: 4px 0 2px;
+    }
+
+    /* company name short */
+    .company {
+        font-size: 0.55rem;
+        font-weight: 500;
+        color: #c7dfef;
+        white-space: nowrap;
+        overflow-x: hidden;
+        text-overflow: ellipsis;
+        text-transform: uppercase;
+    }
+
+    .price {
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-top: 5px;
+        color: #d4ffb0;
+        letter-spacing: 0.2px;
+    }
+
+    .empty-tile {
+        background: transparent;
+        border: 1px dashed rgba(80, 140, 100, 0.25);
+        border-radius: 12px;
+        cursor: default;
+        transition: none;
+    }
+
+    .empty-tile:hover {
+        transform: none;
+        background: transparent;
+        border-color: rgba(80, 140, 100, 0.4);
+    }
+
+    /* sector background variations */
+    .sector-tech {
+        background: linear-gradient(135deg, #1c4966, #0f2e42);
+        border-left: 4px solid #4cc9f0;
+    }
+
+    .sector-financial {
+        background: linear-gradient(135deg, #2b5e5b, #1a403e);
+        border-left: 4px solid #6cffb0;
+    }
+
+    .sector-healthcare {
+        background: linear-gradient(135deg, #6b4c6b, #4a314a);
+        border-left: 4px solid #ffb5e8;
+    }
+
+    .sector-consumer {
+        background: linear-gradient(135deg, #4f6d5c, #31493c);
+        border-left: 4px solid #f7d44a;
+    }
+
+    .sector-energy {
+        background: linear-gradient(135deg, #7a5a4b, #553a2e);
+        border-left: 4px solid #ffa559;
+    }
+
+    .sector-industrial {
+        background: linear-gradient(135deg, #547a6b, #385a4b);
+        border-left: 4px solid #a3e0ff;
+    }
+
+    .sector-communication {
+        background: linear-gradient(135deg, #3f5c70, #2a4050);
+        border-left: 4px solid #83c5ff;
+    }
+
+    .sector-realestate {
+        background: linear-gradient(135deg, #826c51, #5c4934);
+        border-left: 4px solid #ffcd94;
+    }
+
+    .sector-utility {
+        background: linear-gradient(135deg, #2b6f6f, #1b4e4e);
+        border-left: 4px solid #7effe0;
+    }
+
+    .sector-basicmat {
+        background: linear-gradient(135deg, #6e6b4e, #4d4a33);
+        border-left: 4px solid #ffe28a;
+    }
+
+    /* info panel */
+    .stock-info-panel {
+        margin-top: 30px;
+        background: #0b141ce6;
+        backdrop-filter: blur(12px);
+        border-radius: 2rem;
+        padding: 1rem 1.8rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 15px;
+        border: 1px solid rgba(255, 210, 90, 0.3);
+    }
+
+    .stock-detail {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 18px;
+        font-weight: 500;
+    }
+
+    .detail-ticker {
+        font-size: 2rem;
+        font-weight: 800;
+        background: #00000055;
+        padding: 0 16px;
+        border-radius: 50px;
+        color: #ffe484;
+        font-family: monospace;
+    }
+
+    .detail-name {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #f0f4fa;
+    }
+
+    .detail-sector {
+        font-size: 0.85rem;
+        background: #00000066;
+        padding: 5px 15px;
+        border-radius: 40px;
+        color: #bdf2ff;
+    }
+
+    .detail-stats {
+        font-family: monospace;
+        font-size: 0.95rem;
+        background: #00000055;
+        padding: 5px 16px;
+        border-radius: 40px;
+        color: #c2ffbc;
+    }
+
+    .click-hint {
+        font-size: 0.7rem;
+        color: #9bbfda;
+        margin-left: auto;
+    }
+
+    footer {
+        text-align: center;
+        font-size: 0.7rem;
+        color: #6d8f9e;
+        margin-top: 20px;
+    }
+
+    @media (max-width: 1100px) {
+        .periodic-grid {
+            gap: 4px;
+        }
+
+        .ticker {
+            font-size: 0.95rem;
+        }
+
+        .company {
+            font-size: 0.45rem;
+        }
+
+        .price {
+            font-size: 0.6rem;
+        }
+    }
+
+    @media (max-width: 850px) {
+        .periodic-grid {
+            grid-template-columns: repeat(18, minmax(58px, 1fr));
+        }
+
+        .ticker {
+            font-size: 0.8rem;
+        }
+
+        .company {
+            display: none;
+        }
+
+        .stock-card:hover .company {
+            display: block;
+            position: absolute;
+            background: #000000cc;
+            padding: 2px 5px;
+            border-radius: 10px;
+            font-size: 0.5rem;
+            margin-top: -4px;
+            z-index: 20;
+            white-space: nowrap;
+        }
+
+        .stock-card {
+            position: relative;
+        }
+
+        .detail-ticker {
+            font-size: 1.4rem;
+        }
+    }
